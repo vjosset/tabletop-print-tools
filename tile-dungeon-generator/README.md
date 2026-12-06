@@ -164,3 +164,63 @@ Rooms with centred connectors: 1×1 rooms in the same five shapes as `dungeon-ge
 ### `city`, `temple`
 
 Rooms with centred connectors, from ambientCG textures. Both sets have the same shapes and differ only in art: smalls `D` (dead end, never used), `I`, `L`, `T` and `X`; mediums (1×2) `I`, `L`, `J`, `S` and `Z`; larges (2×2) `L`, `S` and `Z`. Each room can be used any number of times. They make both kinds of map: branching by default, and with `--linear` they use only the two-opening rooms.
+
+### `facility`
+
+Same shapes as `city` and `temple`, with industrial art from ambientCG. A draft.
+
+---
+
+## How many rooms to print
+
+These counts come from 1,000 maps of each kind, made with the `facility` tile set (seeds 1–1000). `city` and `temple` have the same shapes, so the counts apply to them too. Rooms are counted by shape (`SM_L`, `MD_J`…), whatever the image. Rotating a room is free, but mirrors aren't: `MD_L` and `MD_J` are separate pieces, and so are `S` and `Z`.
+
+- **Avg**: rooms of that shape per map, on average.
+- **95%**: enough copies for 95% of maps.
+- **Max**: the most used in any one map.
+
+Shapes with three or four openings (`SM_T`, `SM_X`) only appear on branching maps. Every map has one large room and one or two mediums. With 2 copies of each medium and 1 of each large, you're always covered.
+
+### 4×4 (16 tiles, about 11 rooms per map)
+
+| Room | Linear avg | Linear 95% | Linear max | Branching avg | Branching 95% | Branching max |
+|---|---|---|---|---|---|---|
+| `SM_I` | 3.0 | 5 | 6 | 2.1 | 4 | 4 |
+| `SM_L` | 5.0 | 7 | 9 | 2.8 | 5 | 8 |
+| `SM_T` | – | – | – | 3.0 | 4 | 8 |
+| `SM_X` | – | – | – | 0.4 | 2 | 2 |
+| `MD_I` | 0.4 | 1 | 2 | 0.5 | 2 | 2 |
+| `MD_L` | 0.6 | 2 | 2 | 0.6 | 2 | 2 |
+| `MD_J` | 0.5 | 2 | 2 | 0.6 | 2 | 2 |
+| `MD_S` | 0.2 | 1 | 2 | 0.1 | 1 | 1 |
+| `MD_Z` | 0.2 | 1 | 2 | 0.1 | 1 | 1 |
+| `LG_L` | 0.5 | 1 | 1 | 0.5 | 1 | 1 |
+| `LG_S` | 0.3 | 1 | 1 | 0.2 | 1 | 1 |
+| `LG_Z` | 0.3 | 1 | 1 | 0.2 | 1 | 1 |
+
+### 5×4 (20 tiles, about 15 rooms per map)
+
+| Room | Linear avg | Linear 95% | Linear max | Branching avg | Branching 95% | Branching max |
+|---|---|---|---|---|---|---|
+| `SM_I` | 4.7 | 7 | 9 | 2.5 | 4 | 6 |
+| `SM_L` | 7.3 | 10 | 12 | 3.9 | 6 | 10 |
+| `SM_T` | – | – | – | 5.2 | 8 | 12 |
+| `SM_X` | – | – | – | 0.6 | 2 | 4 |
+| `MD_I` | 0.4 | 1 | 2 | 0.5 | 2 | 2 |
+| `MD_L` | 0.6 | 2 | 2 | 0.6 | 2 | 2 |
+| `MD_J` | 0.6 | 2 | 2 | 0.5 | 2 | 2 |
+| `MD_S` | 0.2 | 1 | 2 | 0.2 | 1 | 2 |
+| `MD_Z` | 0.2 | 1 | 2 | 0.2 | 1 | 2 |
+| `LG_L` | 0.4 | 1 | 1 | 0.6 | 1 | 1 |
+| `LG_S` | 0.3 | 1 | 1 | 0.2 | 1 | 1 |
+| `LG_Z` | 0.3 | 1 | 1 | 0.2 | 1 | 1 |
+
+### Suggested set
+
+Enough for 95% of maps of both kinds, up to 5×4:
+
+| Small | Medium | Large |
+|---|---|---|
+| `SM_I` ×7, `SM_L` ×10, `SM_T` ×8, `SM_X` ×2 | `MD_I`, `MD_L`, `MD_J`, `MD_S`, `MD_Z` ×2 each | `LG_L`, `LG_S`, `LG_Z` ×1 each |
+
+That's 27 smalls, 10 mediums and 3 larges. Linear maps need the most `SM_I` and `SM_L`, since they can't use `T` or `X`. If you print fewer, give each room its `copies` in the tile-set JSON: the generator then only makes maps you can build.

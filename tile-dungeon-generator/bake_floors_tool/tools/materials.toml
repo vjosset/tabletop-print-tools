@@ -60,3 +60,35 @@ cells_per_square = 1
 [Sci_Fi_Metal_Panel_005]
 cells = 4
 cells_per_square = 1
+
+[metal_panel_008]
+cells = 8
+cells_per_square = 2
+
+[concrete_panels_001]
+cells = 4
+cells_per_square = 1
+
+[metal_plate_sci-fi_002]
+cells = 4
+cells_per_square = 1
+
+[sci-fi_floor_001]
+cells = 6
+cells_per_square = 1
+
+[sci-fi_floor_002]
+cells = 8
+cells_per_square = 1
+
+[sci-fi_metal_plate_005]
+cells = 8
+cells_per_square = 2
+
+[sci_fi_metal_panel_007]
+cells = 6
+cells_per_square = 1
+
+[sci_fi_metal_panel_005]
+cells = 4
+cells_per_square = 1
